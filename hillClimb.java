@@ -1,20 +1,20 @@
 //
 public class hillClimb {
 
-    static final char[] colours = { 'b', 'o', 'r', 'j' };
+    static final String[] names = { "BC", "AB", "SK", "MB", "ON", "QC", "NB", "NS", "PEI", "NL", "NU", "NT", "YT" };
 
     // main loop
     // decides which successor to pick
     // decide when to stop (two situations, could be good or bad)
     // Do we keep a running total of the action cost along the way.
-    public static char[] hillClimbSearch(int[][] matrix, char[] state) {
+    public static char[] hillClimbSearch(int[][] matrix, char[] state, char[] colours) {
         System.out.println("Hill Climb Start");
         char[] current = state.clone();
 
         // While current state is not a goal state
         while (!isGoal(matrix, current)) {
             // Get the successors
-            char[][] nextCycle = successors(current);
+            char[][] nextCycle = successors(current, colours);
 
             // Set the lowest score to our current score
             int lowest = heuristic(matrix, current);
@@ -42,11 +42,12 @@ public class hillClimb {
             return current;
         } else {
             System.out.println("Solution Was Not Found...so sorry");
+            System.out.println("Number of regions that share the same colour is: " + heuristic(matrix, current));
             return current;
         }
     }
 
-    public static char[][] successors(char[] state) {
+    public static char[][] successors(char[] state, char[] colours) {
         char[][] result = new char[state.length * (colours.length - 1)][state.length];
         // use a counter to keep track of where we are in the result[]
         int counter = 0;
@@ -116,38 +117,61 @@ public class hillClimb {
     }
 
     public static void stateToString(char[] state) {
-        System.out.print("{");
+        System.out.println("{");
         for (int i = 0; i <= state.length - 1; i++) {
             if (i < state.length - 1) {
-                System.out.print(state[i] + ", ");
+                System.out.println("Province: " + names[i] + " colour: " + state[i] + ", ");
+
             } else {
-                System.out.print(state[i]);
+                System.out.println("Province: " + names[i] + " colour: " + state[i]);
             }
         }
-        System.out.print("}");
+        System.out.println("}");
         System.out.println("");
     }
 
     public static void main(String[] args) {
-        int[][] adjacencyMatrix = {
-                // BCAB.SK.MB.ON.QC.NB.NS.PE.NL.NU.NT.YT
-                { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1 }, // BC
-                { 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, // AB
-                { 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, // SK
-                { 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0 }, // MB
-                { 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0 }, // ON
-                { 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0 }, // QC
-                { 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 }, // NB
-                { 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0 }, // NS
-                { 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0 }, // PEI
-                { 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 }, // NL
-                { 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0 }, // NU
-                { 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1 }, // NT
-                { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1 } // YT
-        };
-        // BC AB SK MB ON QC NB NS PEI NL NU NT YT
-        char[] initialState = { 'b', 'o', 'o', 'o', 'r', 'r', 'j', 'j', 'j', 'j', 'j', 'j', 'j' };
-        char[] finalState = hillClimbSearch(adjacencyMatrix, initialState);
-        stateToString(finalState);
+        if (args.length > 0) {
+            try {
+                int k = Integer.parseInt(args[0]);
+
+                char[] colours = { 'b', 'o', 'r', 'j' };
+
+                int[][] adjacencyMatrix = {
+                        // BCAB.SK.MB.ON.QC.NB.NS.PE.NL.NU.NT.YT
+                        { 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1 }, // BC
+                        { 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, // AB
+                        { 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0 }, // SK
+                        { 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0 }, // MB
+                        { 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0 }, // ON
+                        { 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0 }, // QC
+                        { 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0 }, // NB
+                        { 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0 }, // NS
+                        { 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0 }, // PEI
+                        { 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 }, // NL
+                        { 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0 }, // NU
+                        { 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1 }, // NT
+                        { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1 } // YT
+                };
+                // BC AB SK MB ON QC NB NS PEI NL NU NT YT
+                char[] initialState = { 'b', 'o', 'o', 'o', 'r', 'r', 'j', 'j', 'j', 'j', 'j', 'j', 'j' };
+
+                char[] finalColours = new char[k];
+
+                for (int i = 0; i < k; i++) {
+                    finalColours[i] = colours[i];
+                }
+
+                char[] initialState3 = { 'b', 'o', 'o', 'o', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r' };
+                char[] initialState2 = { 'b', 'o', 'o', 'o', 'b', 'b', 'o', 'o', 'o', 'b', 'b', 'o', 'o' };
+
+                char[] finalState = hillClimbSearch(adjacencyMatrix, initialState2, finalColours);
+                stateToString(finalState);
+                System.out.println("Cost is: " + cost(finalState));
+            } catch (NumberFormatException nfe) {
+                System.out.println("Please enter an integer value for k.");
+            }
+        }
+
     }
 }
