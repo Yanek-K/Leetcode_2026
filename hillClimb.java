@@ -93,6 +93,15 @@ public class hillClimb {
         return count;
     }
 
+    public static boolean isAllowed(char colour, char[] finalColours) {
+        for (char c : finalColours) {
+            if (c == colour) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static int cost(char[] state) {
         int total = 0;
         for (int i = 0; i < state.length; i++) {
@@ -135,7 +144,10 @@ public class hillClimb {
             try {
                 int k = Integer.parseInt(args[0]);
 
-                char[] colours = { 'b', 'o', 'r', 'j' };
+                if (k > 4 || k <= 0) {
+                    System.out.println("K must be between 1 and 4");
+                    return;
+                }
 
                 int[][] adjacencyMatrix = {
                         // BCAB.SK.MB.ON.QC.NB.NS.PE.NL.NU.NT.YT
@@ -156,21 +168,29 @@ public class hillClimb {
                 // BC AB SK MB ON QC NB NS PEI NL NU NT YT
                 char[] initialState = { 'b', 'o', 'o', 'o', 'r', 'r', 'j', 'j', 'j', 'j', 'j', 'j', 'j' };
 
+                char[] colours = { 'b', 'o', 'r', 'j' };
                 char[] finalColours = new char[k];
 
                 for (int i = 0; i < k; i++) {
                     finalColours[i] = colours[i];
                 }
 
-                char[] initialState3 = { 'b', 'o', 'o', 'o', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r' };
-                char[] initialState2 = { 'b', 'o', 'o', 'o', 'b', 'b', 'o', 'o', 'o', 'b', 'b', 'o', 'o' };
+                char[] readyState = initialState.clone();
+                for (int i = 0; i < initialState.length; i++) {
+                    if (!isAllowed(readyState[i], finalColours)) {
+                        readyState[i] = finalColours[0];
+                    }
+                }
 
-                char[] finalState = hillClimbSearch(adjacencyMatrix, initialState2, finalColours);
+                char[] finalState = hillClimbSearch(adjacencyMatrix, readyState, finalColours);
                 stateToString(finalState);
                 System.out.println("Cost is: " + cost(finalState));
+
             } catch (NumberFormatException nfe) {
                 System.out.println("Please enter an integer value for k.");
             }
+        } else {
+            System.out.println("Usage: java hillClimb k (enter a value for k)");
         }
 
     }
