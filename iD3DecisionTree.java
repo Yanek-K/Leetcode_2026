@@ -9,12 +9,9 @@
  * Student Number: T00678947
  *
  * A Decision Tree using ID3 Algorithm
- * Use entropy and gain calculation to create subtrees
- * Use the included dataset to test (Dataset is used
- * to predict a student's grade in first year computer science
- * based on math, stats, science and English in high school)
+ * Uses entropy and gain calculation to create subtrees
+ * Uses the included dataset to test.
  *
- * csv code comes from here: https://dev.to/sadiul_hakim/comprehensive-csv-file-handling-in-java-tutorial-58fn
  */
 
 import java.util.ArrayList;

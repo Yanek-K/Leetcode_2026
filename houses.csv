@@ -1,0 +1,15 @@
+Price,Bedrooms,Size,Distance,Sold
+300000,1,3500,far,No
+300000,1,3500,near,No
+250000,1,3500,far,Yes
+350000,2,3500,far,Yes
+350000,3,5000,far,Yes
+350000,3,5000,near,No
+250000,3,5000,near,Yes
+300000,2,3500,far,No
+300000,3,5000,far,Yes
+350000,2,5000,far,Yes
+300000,2,5000,near,Yes
+250000,2,3500,near,Yes
+250000,1,5000,far,Yes
+350000,2,3500,near,No
